@@ -42,5 +42,5 @@ jobs:
             current="$(git rev-parse origin/main)"
             base="$(git merge-base "$current" "$head")"
             /usr/bin/python3 .github/validate-imgbot.py "$base" "$head" "$current"
-            gh pr merge "$number" --auto --squash --match-head-commit "$head"
+            gh pr merge "$number" --squash --match-head-commit "$head"
           done <<< "$prs"
